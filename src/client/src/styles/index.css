@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-primary: #0a0a1a;
+  --color-bg-secondary: #0f0f23;
+  --color-bg-tertiary: #1a1a2e;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a0b0;
+  --color-accent: #3b82f6;
+}
+
+body {
+  @apply bg-[#0a0a1a] text-white;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-600;
+}
+
+/* Status badges */
+@layer components {
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-wanted {
+    @apply bg-yellow-500/20 text-yellow-400;
+  }
+
+  .badge-downloading {
+    @apply bg-blue-500/20 text-blue-400;
+  }
+
+  .badge-owned {
+    @apply bg-green-500/20 text-green-400;
+  }
+
+  .badge-ignored {
+    @apply bg-gray-500/20 text-gray-400;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-card rounded-lg overflow-hidden transition-all duration-200;
+  }
+
+  .card:hover {
+    @apply bg-card-hover;
+  }
+
+  /* Button styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-700 text-white hover:bg-gray-600;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-gray-300 hover:bg-gray-800 hover:text-white;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  }
+}

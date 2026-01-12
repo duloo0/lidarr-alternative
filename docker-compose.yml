@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  tunearr:
+    build: .
+    container_name: tunearr
+    ports:
+      - "8686:8686"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://tunearr:tunearr@db:5432/tunearr
+      - DOWNLOAD_PATH=/downloads
+      - MUSIC_PATH=/music
+      - PORT=8686
+      - MUSICBRAINZ_USER_AGENT=Tunearr/0.1.0 (https://github.com/tunearr/tunearr)
+      - LASTFM_API_KEY=
+    volumes:
+      - ./config:/app/config
+      - /mnt/user/data/musicdownloads:/downloads
+      - /mnt/user/data/media/tunearr:/music
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - tunearr-network
+
+  db:
+    image: postgres:15-alpine
+    container_name: tunearr-db
+    environment:
+      - POSTGRES_USER=tunearr
+      - POSTGRES_PASSWORD=tunearr
+      - POSTGRES_DB=tunearr
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tunearr -d tunearr"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - tunearr-network
+
+networks:
+  tunearr-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

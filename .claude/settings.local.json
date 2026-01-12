@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(xargs -I {} bash -c \"echo ''=== {} ==='' && head -5 ''{}''\")",
+      "Bash(dir:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(findstr:*)",
+      "Bash(npx tsc:*)",
+      "Bash(powershell:*)",
+      "Bash(node node_modules/typescript/bin/tsc:*)",
+      "Bash(npx typescript:*)",
+      "Bash(docker compose build:*)"
+    ]
+  }
+}

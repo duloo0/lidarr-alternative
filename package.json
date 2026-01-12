@@ -1,0 +1,36 @@
+{
+  "name": "tunearr",
+  "version": "0.1.0",
+  "description": "A music management application for downloading and organizing your music library",
+  "private": true,
+  "workspaces": [
+    "src/server",
+    "src/client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev -w src/server",
+    "dev:client": "npm run dev -w src/client",
+    "build": "npm run build -w src/server && npm run build -w src/client",
+    "build:server": "npm run build -w src/server",
+    "build:client": "npm run build -w src/client",
+    "start": "npm run start -w src/server",
+    "db:migrate": "npm run db:migrate -w src/server",
+    "db:generate": "npm run db:generate -w src/server",
+    "lint": "eslint . --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/tunearr"
+  },
+  "license": "MIT"
+}
